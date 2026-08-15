@@ -1,11 +1,14 @@
-/** Distancia en km entre dos puntos geográficos (fórmula de Haversine). */
+/**
+ * Calcula la distancia en kilómetros entre dos coordenadas geográficas
+ * utilizando la fórmula de Haversine.
+ */
 export function distanciaKm(
   lat1: number,
   lon1: number,
   lat2: number,
   lon2: number
 ): number {
-  const R = 6371; // radio de la Tierra en km
+  const R = 6371;
   const dLat = gradosARadianes(lat2 - lat1);
   const dLon = gradosARadianes(lon2 - lon1);
   const a =
@@ -21,13 +24,15 @@ function gradosARadianes(grados: number): number {
   return (grados * Math.PI) / 180;
 }
 
-/** Estima minutos a pie/auto de forma muy aproximada, solo orientativa. */
+/**
+ * Estima el tiempo de llegada aproximado según la distancia.
+ */
 export function tiempoAproximado(km: number): string {
   if (km < 1.5) {
-    const minutos = Math.max(1, Math.round((km / 4.5) * 60)); // caminando ~4.5km/h
+    const minutos = Math.max(1, Math.round((km / 4.5) * 60));
     return `${minutos} min caminando`;
   }
-  const minutos = Math.max(1, Math.round((km / 35) * 60)); // en auto ~35km/h en ciudad
+  const minutos = Math.max(1, Math.round((km / 35) * 60));
   return `${minutos} min en auto`;
 }
 

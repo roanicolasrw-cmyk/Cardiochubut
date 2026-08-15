@@ -5,9 +5,7 @@ export interface Localidad {
 }
 
 /**
- * Coordenadas aproximadas del centro de localidades del Chubut.
- * Se usa solo para estimar cobertura en el mapa de demostración;
- * no reemplaza un padrón oficial de localidades.
+ * Coordenadas de referencia para localidades de la Provincia del Chubut.
  */
 export const LOCALIDADES_CHUBUT: Localidad[] = [
   { nombre: "Rawson", latitud: -43.3002, longitud: -65.1023 },
